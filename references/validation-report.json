@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "source files unchanged",
+    "duplicate and broken files reported",
+    "unapproved build rejected",
+    "two photo groups rendered",
+    "6 IP assets",
+    "HTML name escaping",
+    "all output asset references exist",
+    "WebP packaging",
+    "JavaScript parses",
+    "existing output protected",
+    "ordinary and framed QR decode to exact test URL"
+  ],
+  "result": "passed",
+  "scope": "synthetic offline fixtures; no user photos uploaded; no physical phone scan or browser rendering"
+}

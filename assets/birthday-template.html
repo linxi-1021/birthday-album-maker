@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__PERSON_NAME__，生日快乐！</title><style>
+:root{--paper:#fff9ee;--ink:#494337;--muted:#92836f;--pink:#e8a18e;--green:#63785d;--line:#e7ddcc}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei",sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:4px}a{color:var(--green)}.wrap{max-width:1240px;padding:0 30px;margin:auto}
+#envelope{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:#faf0df;padding:24px;transition:opacity .7s,visibility .7s}#envelope.open{opacity:0;visibility:hidden;pointer-events:none}.postcard{background:var(--paper);border:1px solid #dcc8a8;box-shadow:0 18px 70px #8c765422;padding:48px clamp(26px,7vw,90px);transform:rotate(-2deg);max-width:650px}.postcard p{line-height:2;color:var(--muted)}.postcard h1{font:500 clamp(30px,5vw,48px) "SimSun",serif;line-height:1.5;margin:16px 0}.tiny{font:12px Georgia,serif;letter-spacing:.18em;color:var(--green)}.seal{width:66px;height:66px;background:var(--pink);color:white;display:grid;place-items:center;border-radius:50%;margin:0 auto 24px;font-size:27px}.pill{padding:13px 24px;border:1px solid var(--green);border-radius:30px;background:var(--green);color:white;transition:transform .2s}.pill:hover{transform:translateY(-2px)}.plain{background:transparent;color:var(--green)}.cover{min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding-top:60px;padding-bottom:50px}.cover h1{font:500 clamp(42px,6vw,76px) "SimSun",serif;line-height:1.3;letter-spacing:.02em;margin:22px 0}.cover h1 span{color:var(--green)}.cover p{line-height:2.2;color:var(--muted);font-size:16px}.heroart{position:relative;transform:rotate(3deg);background:white;border:1px solid var(--line);padding:18px 18px 25px;box-shadow:8px 12px 0 #e8ddc580}.heroart:before{content:"";position:absolute;top:-16px;left:35%;width:110px;height:34px;background:#e7cbaa99;transform:rotate(-7deg)}.heroart img{width:100%;aspect-ratio:1;object-fit:contain;display:block}.heroart p{text-align:center;font:18px "SimSun",serif;margin:16px 0 0;color:var(--ink)}.wishline{display:inline-block;background:#f6e4d4;padding:2px 10px;border-radius:6px;color:var(--ink)}
+nav{position:sticky;top:0;z-index:6;background:#fff9eef2;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.navinner{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:12px;flex-wrap:wrap}nav a{font-size:13px;text-decoration:none;margin-right:18px}.navname{font-family:"SimSun",serif;font-size:18px}.section{padding:70px 0}.heading{text-align:center;margin-bottom:32px}.heading h2{font:500 clamp(26px,4vw,38px) "SimSun",serif;margin:15px 0}.heading p{color:var(--muted);line-height:1.9;font-size:14px}.heading small{color:var(--green);letter-spacing:.18em;font:12px Georgia,serif}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:24px}.chip{padding:9px 16px;background:transparent;border:1px solid var(--line);border-radius:24px;color:var(--ink);font-size:13px}.chip.active{background:var(--green);border-color:var(--green);color:white}.search{margin-left:auto;width:225px;border:1px solid var(--line);border-radius:25px;padding:11px 15px;background:#fffdf7;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.card{min-width:0;background:#fffdf9;border:1px solid var(--line);padding:12px 12px 16px;box-shadow:0 5px 18px #55432206;border-radius:6px}.pic{display:block;border:0;background:white;width:100%;padding:0;aspect-ratio:1;position:relative}.pic img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}.pic:hover img{transform:scale(1.025)}.caption{display:flex;justify-content:space-between;gap:10px;margin:14px 3px 10px;font-size:14px}.caption small{color:var(--muted);font:13px Georgia,serif}.choices{display:flex;gap:5px;flex-wrap:wrap}.choices button{font-size:11px;border:1px solid var(--line);border-radius:15px;background:transparent;padding:5px 9px;color:var(--muted)}.choices button.on{color:var(--green);background:#eef1e7;border-color:#c5cfbc}.artnote{font-size:12px;color:var(--muted);text-align:center;margin-top:26px}.stickergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.sticker{border:0;background:transparent;padding:0;cursor:pointer}.sticker img{width:100%;display:block}.sticker:hover{transform:rotate(-3deg)}.tint{background:#f1f2e9;border-radius:30px;padding:35px}.letter{max-width:720px;margin:0 auto;background:#fffdf8;border:1px solid var(--line);padding:clamp(25px,5vw,60px);box-shadow:8px 8px 0 #ebe3d1;line-height:2.4;font-size:16px}.letter h3{font:28px "SimSun",serif;margin:0 0 28px}.letter .signature{text-align:right;color:var(--muted);font-size:14px}.cakearea{text-align:center;padding:20px 0 30px}.cakebutton{background:none;border:0;padding:30px;display:inline-grid;place-items:center}.cake{width:165px;height:90px;background:#edb1a0;border:2px solid #755d4b;border-radius:18px 18px 10px 10px;position:relative;margin-top:65px;box-shadow:inset 0 22px #fff1d2}.cake:after{content:"";position:absolute;bottom:-9px;left:-20px;width:202px;height:12px;background:#c9d1b9;border-radius:50%;border:1px solid #755d4b}.candle{position:absolute;left:76px;top:-48px;width:12px;height:48px;border:2px solid #755d4b;background:repeating-linear-gradient(45deg,#fff9ee 0 6px,#adc0a1 6px 12px);border-radius:3px}.flame{position:absolute;top:-28px;left:-3px;width:14px;height:22px;border-radius:70% 20% 60% 40%;background:#e8a050;transform:rotate(-15deg);animation:flicker 1s infinite alternate}.out .flame{display:none}.cake-dots{position:absolute;top:40px;left:25px;letter-spacing:16px;color:#fff2d7}.surprise{font:500 26px "SimSun",serif;color:var(--green);margin:20px auto;line-height:1.7}.confetti{position:fixed;top:-20px;width:9px;height:16px;pointer-events:none;z-index:30;animation:fall var(--duration) linear forwards;background:var(--color)}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(600deg)}}@keyframes flicker{to{transform:rotate(7deg) scale(.92)}}
+details{margin-top:30px;border-top:1px dashed var(--line);padding:20px 0}summary{cursor:pointer;color:var(--muted);font-size:14px}details .grid{margin-top:22px}.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.videos video{width:100%;height:260px;background:#272b24;border-radius:10px}.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}footer{text-align:center;color:var(--muted);font-size:12px;padding:35px 20px 45px;line-height:2}
+dialog{width:min(1250px,96vw);height:94vh;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px;color:var(--ink)}dialog::backdrop{background:#211c18d9}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:15px}.modalhead span{font-size:14px}.modaltools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.bigimage{width:100%;height:calc(100% - 135px);object-fit:contain;display:block;margin-bottom:14px;background:white}.compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;height:calc(100% - 135px);align-items:center;margin-bottom:14px}.compare figure{margin:0;text-align:center}.compare img{width:100%;max-height:68vh;object-fit:contain;background:white}.compare figcaption{font-size:13px;padding:12px}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted)}.dark .bigimage{background:#34382f}
+@media(max-width:850px){.cover{min-height:0;gap:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compare{grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;align-items:start}.compare img{max-height:30vh}.videos{grid-template-columns:1fr}.cover p{font-size:14px}.stickergrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.cover{grid-template-columns:1fr;padding-top:40px;gap:38px}.cover h1{font-size:47px}.heroart{max-width:340px;margin:0 auto 25px}.navname{display:none}nav a{margin-right:13px;font-size:12px}.section{padding:45px 0}.grid{gap:12px}.card{padding:8px}.caption{font-size:12px}.choices{gap:3px}.choices button{font-size:10px;padding:5px 7px}.search{width:100%;margin:6px 0 0}.stickergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tint{padding:16px;border-radius:18px}.letter{font-size:14px}.surprise{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.confetti{display:none}}
+
+/* Birthday letter: generous margins, quiet stationery details. */
+#letter{position:relative;padding-bottom:82px}
+.letter{position:relative;isolation:isolate;max-width:760px;padding:70px 64px 48px;border:1px solid #ded2bd;border-radius:4px 4px 10px 10px;background:#fffdf7;box-shadow:0 16px 45px #806b4610,7px 9px 0 #eee5d4;font-size:16px;line-height:2.1}
+.letter:before{content:"";position:absolute;inset:13px;border:1px solid #eee5d4;border-radius:3px;pointer-events:none;z-index:-1}
+.letter:after{content:"";position:absolute;top:-13px;left:calc(50% - 52px);width:104px;height:29px;background:repeating-linear-gradient(90deg,#d6deca99 0 9px,#cbd6bc99 9px 10px);transform:rotate(-4deg);box-shadow:0 1px 2px #99876510;pointer-events:none}
+.letter h3{font:500 27px "SimSun",serif;line-height:1.5;margin:0 90px 26px 0}
+.letter p{margin:0 0 20px;text-align:left;overflow-wrap:break-word;line-break:strict}
+.letter .letter-body p{text-indent:2em}
+.letter .salutation{text-indent:0;color:var(--green);font-size:18px;margin-bottom:24px}
+.letter .birthday-wish{margin:28px 0;padding:20px 22px;background:#f6eee1;border-left:3px solid #d9ac94;border-radius:0 8px 8px 0;text-indent:0;font:500 20px/1.8 "SimSun",serif;letter-spacing:.04em;color:#775447}
+.letter .signature{margin:32px 0 0;padding-top:22px;border-top:1px dashed #ded5c5;text-align:right;font-size:14px;line-height:1.9;color:#887c68}
+.signature span{display:block;font-size:12px;color:#aa9b86;margin-top:6px}
+.letter-stamp{position:absolute;right:34px;top:32px;width:63px;height:75px;padding:6px;border:1px dashed #bcaa8d;transform:rotate(9deg);background:#f5eddf;display:grid;place-content:center;text-align:center;color:#8e7756;line-height:1.5;font-size:13px;pointer-events:none}
+.letter-stamp b{font:24px/1.2 "SimSun",serif;font-weight:500;margin-bottom:4px}
+.letter-flower{position:absolute;width:66px;height:100px;left:-23px;bottom:46px;color:#91a280;transform:rotate(-14deg);pointer-events:none}
+.letter-spark{position:absolute;right:27px;bottom:25px;font-size:20px;color:#d3ad76;pointer-events:none}
+.letter .letter-body{position:relative}
+@media(max-width:600px){
+#letter{padding-bottom:62px}
+.letter{padding:60px 27px 34px;font-size:15px;line-height:2;box-shadow:4px 6px 0 #eee5d4}
+.letter:before{inset:9px}
+.letter h3{font-size:23px;margin-right:65px;margin-bottom:23px}
+.letter p{margin-bottom:18px}
+.letter-stamp{right:22px;top:24px;width:51px;height:63px;font-size:11px}
+.letter-stamp b{font-size:20px}
+.letter .salutation{font-size:16px}
+.letter .birthday-wish{font-size:18px;line-height:1.9;padding:16px 14px;margin:23px 0;letter-spacing:0}
+.letter .signature{font-size:13px;margin-top:26px;padding-top:18px}
+.letter-flower{width:42px;height:75px;left:-12px;bottom:36px}
+.letter-spark{font-size:16px;right:17px;bottom:14px}
+}
+
+
+
+/* 小米独立背景层：底色 < 贴纸 < 全部页面内容。 */
+body{position:relative;isolation:isolate}
+#remy-background{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;contain:paint}
+#remy-background img{position:absolute;display:block;object-fit:contain;pointer-events:none;opacity:var(--fade);transform:rotate(var(--tilt));width:var(--size);height:var(--size)}
+body>header,body>main,body>footer{position:relative;z-index:1}
+body>nav{z-index:6}
+body>dialog{z-index:10}
+#envelope{z-index:20}
+.postcard{padding-bottom:48px}
+.letter .signature{padding-left:0}
+@media(max-width:600px){.heading{padding-left:0;padding-right:0}.postcard{padding-bottom:48px}.letter .signature{padding-left:0;font-size:13px}}
+
+/* 开场也有同款随机背景，信封和按钮始终在上方。 */
+#envelope{isolation:isolate;overflow:hidden}
+#remy-opening-background{position:absolute;inset:0;z-index:0;pointer-events:none;user-select:none;overflow:hidden}
+#remy-opening-background img{position:absolute;width:var(--size);height:var(--size);object-fit:contain;opacity:var(--fade);transform:rotate(var(--tilt));pointer-events:none}
+#envelope>.postcard{position:relative;z-index:1}
+
+
+#memories .artnote{margin:0 0 22px;line-height:1.8}
+</style></head><body><div id="remy-background" aria-hidden="true"></div>
+<div id="envelope"><div id="remy-opening-background" aria-hidden="true"></div><div class="postcard"><div class="seal">秦</div><div class="tiny">A LITTLE GIFT FOR YOU</div><h1>__PERSON_NAME__，<br>有份小礼物，记得拆开。</h1><p>翻了翻相册，发现存了不少你的照片。<br>整理了一下，给你做了份生日小礼物。</p><button class="pill" id="unwrap">拆开生日礼物 ↗</button></div></div>
+<header class="wrap cover"><div><div class="tiny">TODAY IS YOUR DAY</div><h1>__PERSON_NAME__，<br><span>生日快乐！</span></h1><p>整理照片的时候，又被你逗笑了好几次。<br>这些日常，还挺值得好好存起来的。</p><p><span class="wishline">天天开心，永远吃不胖。</span><br>新的一岁，好吃的多吃点，<br>烦心的事少一点。</p><a class="pill" style="display:inline-block;text-decoration:none;margin-top:12px" href="#memories">看看给你准备的小相册 ↓</a></div><div class="heroart"><img fetchpriority="high" decoding="async" src="__HERO_SRC__" alt="__PERSON_NAME__的Q版旅行比耶"><p>今天寿星最大！</p></div></header>
+<nav><div class="wrap navinner"><span class="navname">给__PERSON_NAME__的生日小相册</span><div><a href="#memories">可爱瞬间</a><a href="#expressions">表情小剧场</a><a href="#letter">一封小信</a><a href="#wish">许个愿吧</a></div></div></nav>
+<main class="wrap">
+<section class="section" id="memories"><div class="heading"><small>01 / ALL THE LITTLE MOMENTS</small><h2>给你换了几种画风。</h2><p>比耶、搞怪，还有困到趴桌的瞬间。<br>画成小人以后，好像更好笑了。</p></div><div class="toolbar" id="styles"><button class="chip" data-style="original">真实的你</button><button class="chip" data-style="comic">漫画里的你</button><button class="chip active" data-style="chibi">小小的你</button><button class="chip" data-style="line">手绘的你</button></div><p class="artnote">每张卡片都可以切换画风，点击图片可以放大或四版对照。</p><div class="grid" id="gallery"></div></section>
+<section class="section" id="expressions"><div class="heading"><small>02 / YOUR EVERYDAY MOODS</small><h2>你的表情包，这下齐了。</h2><p>开心的、犯困的，还有偷偷臭美的。<br>以后聊天，自己的表情包自己用。</p></div><div class="tint"><div class="stickergrid" id="stickers"></div></div></section>
+<section class="section" id="letter"><div class="heading"><small>03 / A NOTE FOR YOU</small><h2>生日嘛，还是要说几句。</h2></div>
+<article class="letter" aria-label="写给__PERSON_NAME__的生日信">
+<div class="letter-stamp" aria-hidden="true"><b>秦</b>生日快乐</div>
+<svg class="letter-flower" aria-hidden="true" viewBox="0 0 66 100" fill="none"><path d="M32 94C35 73 34 49 34 28M34 72C22 72 13 64 13 55C24 54 31 60 34 72ZM34 57C47 55 54 47 53 38C42 39 36 46 34 57Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 28C17 24 15 12 23 11C22 0 34 1 36 9C44 0 53 8 47 17C58 20 50 32 40 26C38 36 27 36 28 26" fill="#f7e4cf" stroke="#c7a580" stroke-width="1.5"/><circle cx="35" cy="19" r="4" fill="#dab77f"/></svg><span class="letter-spark" aria-hidden="true">✧</span>
+<h3>__PERSON_NAME__：</h3><p class="salutation">生日快乐呀，__PERSON_NAME__。</p>
+<div class="letter-body"><p>生日快乐呀！本来想挑几张照片做点东西，结果一翻相册，发现素材还真不少。有认真拍的，也有很随意的，连困到趴桌的都在。整理的时候没少笑，希望你看到也能乐一下。</p>
+<p>给这些照片换了几种画风，又做了点表情包，就有了这份小礼物。你可以慢慢翻，看看哪个版本最像你，哪个又最离谱。</p>
+<p>新的一岁，希望你吃得好、睡得好，忙的时候也别忘了歇一歇。有开心的事记得分享，遇到烦心事也可以找我吐槽。不一定能帮上什么忙，但听你说说还是可以的。</p></div>
+<p class="birthday-wish">天天开心，永远吃不胖！</p>
+<div class="letter-body"><p>最重要的祝福还是这句：天天开心，永远吃不胖！想吃的都能吃到，想做的事慢慢做成。偶尔不开心也没关系，先吃顿好的再说。</p></div>
+<div class="letter-body"><p>今天就好好过生日，别的事先往后放放。希望这份小礼物能给你添点开心，以后有新照片了，还能继续往里加。</p></div>
+<p class="signature">你的好朋友<span>礼物准备好了，生日快乐！</span></p>
+</article></section>
+<section class="section" id="wish"><div class="heading"><small>04 / MAKE A WISH</small><h2>来，许个愿。</h2><p>想好愿望，再点一下蜡烛。<br>多许一个也行，今天你说了算。</p></div><div class="cakearea"><button class="cakebutton" id="candle" aria-label="许愿并吹灭生日蜡烛"><span class="cake"><span class="candle"><span class="flame"></span></span><span class="cake-dots">♡♡♡</span></span></button><div class="surprise" id="wishtext" aria-live="polite">祝你接下来，好事多一点。</div><button class="chip hidden" id="again">再许一个，也可以</button></div></section>
+<details><summary>还有几段视频，也放在这里了</summary><div class="videos" id="videos"></div><p class="hint">点开播放，也可以全屏看。</p></details>
+</main><footer>__PERSON_NAME__，生日快乐！<br>吃好喝好，新的一岁继续开心。</footer>
+<dialog id="viewer"><div class="modalhead"><span id="title"></span><button class="chip" id="close">关闭 ×</button></div><img class="bigimage" id="big" alt=""><div class="compare hidden" id="compare"></div><div class="modaltools"><button class="chip" id="prev">← 上一张</button><button class="chip" id="comparebtn">四版对照</button><button class="chip" id="bg">深 / 浅背景</button><a class="chip" id="save" download>保存图片</a><button class="chip" id="next">下一张 →</button></div></dialog>
+<script>
+const DATA=__ALBUM_DATA__;
+const $=s=>document.querySelector(s),labels={original:"真实的你",comic:"漫画里的你",chibi:"小小的你",line:"手绘的你"};
+let style="chibi",list=[],index=0,compareMode=false,opened=false;
+function imageButton(src,title,click){const b=document.createElement("button");b.className="pic";b.type="button";b.setAttribute("aria-label","放大："+title);const im=document.createElement("img");im.src=src;im.alt=title;im.loading="lazy";im.decoding="async";b.append(im);b.onclick=click;return b}
+function card(row,reference=false){let selected=reference?"original":style;const c=document.createElement("article");c.className="card";const caption="照片 "+row.name.split("_")[0];let pic=imageButton(row[selected],caption,()=>show({row,key:selected}));c.append(pic);const text=document.createElement("div");text.className="caption";const n=document.createElement("small");n.textContent=row.name.split("_")[0];text.append(n);c.append(text);if(!reference){const choices=document.createElement("div");choices.className="choices";for(const k of Object.keys(labels)){if(!row[k])continue;const b=document.createElement("button");b.type="button";b.textContent=labels[k];b.classList.toggle("on",k===selected);b.setAttribute("aria-pressed",String(k===selected));b.onclick=()=>{selected=k;pic.querySelector("img").src=row[k];choices.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})};choices.append(b)}c.append(choices)}return c}
+function render(){const rows=DATA.rows.filter(r=>!r.reference);$("#gallery").replaceChildren(...rows.map(r=>card(r)));if(!rows.length){const p=document.createElement("p");p.className="empty";p.textContent="这段回忆没找到，换个词试试吧。";$("#gallery").append(p)}list=rows.map(row=>({row,key:style}));list.push(...DATA.stickers.map(sticker=>({sticker})),...DATA.rows.filter(r=>r.reference).map(row=>({row,key:"original"})))}
+function show(item){index=list.findIndex(x=>item.sticker?x.sticker===item.sticker:x.row===item.row);if(index<0){list.push(item);index=list.length-1}else list[index]=item;compareMode=false;update();$("#viewer").showModal()}
+function update(){const item=list[index];const src=item.sticker?item.sticker.src:item.row[item.key];$("#title").textContent=item.sticker?item.sticker.title:"照片 "+item.row.name.split("_")[0]+" / "+labels[item.key];$("#big").src=src;$("#big").alt=$("#title").textContent;$("#save").href=src;$("#save").setAttribute("download",src.split("/").pop());$("#comparebtn").classList.toggle("hidden",!!item.sticker||item.row.reference);$("#compare").replaceChildren();if(compareMode&&!item.sticker){for(const k of Object.keys(labels)){if(!item.row[k])continue;const f=document.createElement("figure"),im=document.createElement("img"),cap=document.createElement("figcaption");im.src=item.row[k];im.alt=labels[k];cap.textContent=labels[k];f.append(im,cap);$("#compare").append(f)}}$("#big").classList.toggle("hidden",compareMode);$("#compare").classList.toggle("hidden",!compareMode);$("#comparebtn").textContent=compareMode?"返回单张":"四版对照"}
+function move(d){index=(index+d+list.length)%list.length;compareMode=false;update()}
+$("#styles").onclick=e=>{const b=e.target.closest("[data-style]");if(!b)return;style=b.dataset.style;document.querySelectorAll("[data-style]").forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on))});render()};
+
+$("#close").onclick=()=>$("#viewer").close();$("#prev").onclick=()=>move(-1);$("#next").onclick=()=>move(1);$("#comparebtn").onclick=()=>{compareMode=!compareMode;update()};$("#bg").onclick=()=>$("#viewer").classList.toggle("dark");
+document.addEventListener("keydown",e=>{if(!$("#viewer").open)return;if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}if(e.key==="ArrowRight"){e.preventDefault();move(1)}});
+function celebrate(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#e8a18e","#a9bd98","#e6c67e","#c6b6d1"];for(let i=0;i<55;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.setProperty("--color",colors[i%4]);c.style.setProperty("--duration",(3+Math.random()*2)+"s");c.style.setProperty("--drift",(Math.random()*220-110)+"px");document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+$("#unwrap").onclick=()=>{$("#envelope").classList.add("open");$("#envelope").setAttribute("aria-hidden","true");$("#unwrap").disabled=true;document.querySelector('a[href="#memories"]').focus({preventScroll:true});celebrate()};
+$("#candle").onclick=()=>{if(opened)return;opened=true;$("#candle").classList.add("out");$("#candle").setAttribute("aria-label","生日愿望已许下");$("#wishtext").textContent="生日快乐，__PERSON_NAME__！愿望都能实现，好吃的怎么吃都不胖。";$("#again").classList.remove("hidden");celebrate()};
+$("#again").onclick=()=>{opened=false;$("#candle").classList.remove("out");$("#candle").setAttribute("aria-label","许愿并吹灭生日蜡烛");$("#wishtext").textContent="祝你接下来，好事多一点。";$("#again").classList.add("hidden")};
+
+for(const s of DATA.stickers){const b=imageButton(s.src,s.title,()=>show({sticker:s}));b.className="sticker";$("#stickers").append(b)}
+for(const src of DATA.videos){const v=document.createElement("video");v.src=src;v.controls=true;v.preload="none";v.setAttribute("playsinline","");$("#videos").append(v)}
+document.querySelectorAll("[data-style]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.style===style)));render();
+
+
+// 在独立背景层随机分布；窗口尺寸改变时保留相同随机布局。
+const remyFiles=__IP_FILES__;
+const remyLayer=document.querySelector("#remy-background");
+const remyRandom=Array.from({length:300},()=>({x:Math.random(),y:Math.random(),size:Math.random(),tilt:Math.random(),fade:Math.random(),art:Math.floor(Math.random()*remyFiles.length)}));
+let remyFrame=0;
+function layoutRemyBackground(){
+ const width=document.documentElement.clientWidth;
+ const height=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
+ const mobile=width<600;
+ const band=mobile?170:180;
+ const count=Math.min(300,Math.max(18,Math.ceil(height/band)*(mobile?2:3)));
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<count;i++){
+  const seed=remyRandom[i],image=document.createElement("img");
+  const size=(mobile?32:40)+seed.size*(mobile?20:24);
+  const row=Math.floor(i/(mobile?2:3));
+  const rows=Math.ceil(count/(mobile?2:3));
+  const top=(row+.15+seed.y*.65)*height/rows;
+  const columns=mobile?2:3;
+  const column=(i%columns+seed.x)/columns;
+  image.src=remyFiles[seed.art];
+  image.alt="";image.setAttribute("aria-hidden","true");image.loading="lazy";
+  image.style.left=Math.round(column*Math.max(0,width-size))+"px";
+  image.style.top=Math.round(Math.min(top,height-size))+"px";
+  image.style.setProperty("--size",size.toFixed(1)+"px");
+  image.style.setProperty("--tilt",(seed.tilt*44-22).toFixed(1)+"deg");
+  image.style.setProperty("--fade",(seed.art<3?.42+seed.fade*.16:.28+seed.fade*.16).toFixed(2));
+  fragment.append(image);
+ }
+ remyLayer.replaceChildren(fragment);
+}
+function scheduleRemyBackground(){cancelAnimationFrame(remyFrame);remyFrame=requestAnimationFrame(layoutRemyBackground)}
+scheduleRemyBackground();
+window.addEventListener("load",scheduleRemyBackground);
+window.addEventListener("resize",scheduleRemyBackground);
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(scheduleRemyBackground).observe(document.querySelector("main"));
+
+const remyOpening=document.querySelector("#remy-opening-background");
+const remyOpeningSeeds=Array.from({length:24},()=>({x:Math.random(),y:Math.random(),size:Math.random(),angle:Math.random(),art:Math.floor(Math.random()*remyFiles.length)}));
+function layoutRemyOpening(){
+ const width=document.documentElement.clientWidth,height=window.innerHeight;
+ const mobile=width<600,cols=mobile?3:6,rows=4;
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<cols*rows;i++){
+  const seed=remyOpeningSeeds[i],image=document.createElement("img"),size=(mobile?34:43)+seed.size*(mobile?17:21);
+  image.src=remyFiles[seed.art];
+  image.alt="";image.setAttribute("aria-hidden","true");image.decoding="async";
+  image.style.left=Math.max(0,Math.min(width-size,(i%cols+.1+seed.x*.65)*width/cols))+"px";
+  image.style.top=Math.max(0,Math.min(height-size,(Math.floor(i/cols)+.1+seed.y*.65)*height/rows))+"px";
+  image.style.setProperty("--size",size.toFixed(1)+"px");
+  image.style.setProperty("--tilt",(seed.angle*44-22).toFixed(1)+"deg");
+  image.style.setProperty("--fade",seed.art<3?".50":".37");
+  fragment.append(image);
+ }
+ remyOpening.replaceChildren(fragment);
+}
+layoutRemyOpening();
+window.addEventListener("resize",layoutRemyOpening);
+
+if(!DATA.videos.length)document.querySelector("details").hidden=true;
+if(!DATA.stickers.length){document.querySelector("#expressions").hidden=true;document.querySelector('nav a[href="#expressions"]').hidden=true;}
+</script></body></html>
