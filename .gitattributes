@@ -1,0 +1,9 @@
+# These three files are verbatim case evidence. The manifest hashes the original bytes,
+# including their line endings, so Git must not normalize them on Windows or Linux.
+examples/xiaoqin/actions/waving-prompt.md -text whitespace=cr-at-eol
+examples/xiaoqin/design/handoff-v1.md -text whitespace=cr-at-eol
+examples/xiaoqin/design/hair-check-v38.json -text whitespace=cr-at-eol
+*.glb binary
+
+# Generated bundle includes vendor GLSL literals; review the source in scripts/viewer-src.
+assets/companion/model/viewer.bundle.js binary linguist-generated=true

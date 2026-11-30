@@ -63,16 +63,17 @@ body>dialog{z-index:10}
 
 
 #memories .artnote{margin:0 0 22px;line-height:1.8}
-</style></head><body><div id="remy-background" aria-hidden="true"></div>
-<div id="envelope"><div id="remy-opening-background" aria-hidden="true"></div><div class="postcard"><div class="seal">秦</div><div class="tiny">A LITTLE GIFT FOR YOU</div><h1>__PERSON_NAME__，<br>有份小礼物，记得拆开。</h1><p>翻了翻相册，发现存了不少你的照片。<br>整理了一下，给你做了份生日小礼物。</p><button class="pill" id="unwrap">拆开生日礼物 ↗</button></div></div>
-<header class="wrap cover"><div><div class="tiny">TODAY IS YOUR DAY</div><h1>__PERSON_NAME__，<br><span>生日快乐！</span></h1><p>整理照片的时候，又被你逗笑了好几次。<br>这些日常，还挺值得好好存起来的。</p><p><span class="wishline">天天开心，永远吃不胖。</span><br>新的一岁，好吃的多吃点，<br>烦心的事少一点。</p><a class="pill" style="display:inline-block;text-decoration:none;margin-top:12px" href="#memories">看看给你准备的小相册 ↓</a></div><div class="heroart"><img fetchpriority="high" decoding="async" src="__HERO_SRC__" alt="__PERSON_NAME__的Q版旅行比耶"><p>今天寿星最大！</p></div></header>
-<nav><div class="wrap navinner"><span class="navname">给__PERSON_NAME__的生日小相册</span><div><a href="#memories">可爱瞬间</a><a href="#expressions">表情小剧场</a><a href="#letter">一封小信</a><a href="#wish">许个愿吧</a></div></div></nav>
+</style>__COMPANION_HEAD__</head><body><div id="remy-background" aria-hidden="true"></div>
+<div id="envelope"><div id="remy-opening-background" aria-hidden="true"></div><div class="postcard"><div class="seal">__GIFT_SEAL__</div><div class="tiny">A LITTLE GIFT FOR YOU</div><h1>__PERSON_NAME__，<br>有份小礼物，记得拆开。</h1><p>翻了翻相册，发现存了不少你的照片。<br>整理了一下，给你做了份生日小礼物。</p><button class="pill" id="unwrap">拆开生日礼物 ↗</button></div></div>
+<header class="wrap cover"><div><div class="tiny">TODAY IS YOUR DAY</div><h1>__PERSON_NAME__，<br><span>生日快乐！</span></h1><p>整理照片的时候，又被你逗笑了好几次。<br>这些日常，还挺值得好好存起来的。</p><p><span class="wishline">天天开心，永远吃不胖。</span><br>新的一岁，好吃的多吃点，<br>烦心的事少一点。</p><a class="pill" style="display:inline-block;text-decoration:none;margin-top:12px" href="#memories">看看给你准备的小相册 ↓</a></div><div class="heroart"><img fetchpriority="high" decoding="async" src="__HERO_SRC__" alt="__PERSON_NAME__的Q版画像"><p>今天寿星最大！</p></div></header>
+<nav><div class="wrap navinner"><span class="navname">给__PERSON_NAME__的生日小相册</span><div><a href="#memories">可爱瞬间</a><a href="#expressions">表情小剧场</a>__COMPANION_NAV__<a href="#letter">一封小信</a><a href="#wish">许个愿吧</a></div></div></nav>
 <main class="wrap">
 <section class="section" id="memories"><div class="heading"><small>01 / ALL THE LITTLE MOMENTS</small><h2>给你换了几种画风。</h2><p>比耶、搞怪，还有困到趴桌的瞬间。<br>画成小人以后，好像更好笑了。</p></div><div class="toolbar" id="styles"><button class="chip" data-style="original">真实的你</button><button class="chip" data-style="comic">漫画里的你</button><button class="chip active" data-style="chibi">小小的你</button><button class="chip" data-style="line">手绘的你</button></div><p class="artnote">每张卡片都可以切换画风，点击图片可以放大或四版对照。</p><div class="grid" id="gallery"></div></section>
 <section class="section" id="expressions"><div class="heading"><small>02 / YOUR EVERYDAY MOODS</small><h2>你的表情包，这下齐了。</h2><p>开心的、犯困的，还有偷偷臭美的。<br>以后聊天，自己的表情包自己用。</p></div><div class="tint"><div class="stickergrid" id="stickers"></div></div></section>
+__COMPANION_SECTION__
 <section class="section" id="letter"><div class="heading"><small>03 / A NOTE FOR YOU</small><h2>生日嘛，还是要说几句。</h2></div>
 <article class="letter" aria-label="写给__PERSON_NAME__的生日信">
-<div class="letter-stamp" aria-hidden="true"><b>秦</b>生日快乐</div>
+<div class="letter-stamp" aria-hidden="true"><b>__GIFT_SEAL__</b>生日快乐</div>
 <svg class="letter-flower" aria-hidden="true" viewBox="0 0 66 100" fill="none"><path d="M32 94C35 73 34 49 34 28M34 72C22 72 13 64 13 55C24 54 31 60 34 72ZM34 57C47 55 54 47 53 38C42 39 36 46 34 57Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 28C17 24 15 12 23 11C22 0 34 1 36 9C44 0 53 8 47 17C58 20 50 32 40 26C38 36 27 36 28 26" fill="#f7e4cf" stroke="#c7a580" stroke-width="1.5"/><circle cx="35" cy="19" r="4" fill="#dab77f"/></svg><span class="letter-spark" aria-hidden="true">✧</span>
 <h3>__PERSON_NAME__：</h3><p class="salutation">生日快乐呀，__PERSON_NAME__。</p>
 <div class="letter-body"><p>生日快乐呀！本来想挑几张照片做点东西，结果一翻相册，发现素材还真不少。有认真拍的，也有很随意的，连困到趴桌的都在。整理的时候没少笑，希望你看到也能乐一下。</p>
@@ -103,7 +104,7 @@ $("#close").onclick=()=>$("#viewer").close();$("#prev").onclick=()=>move(-1);$("
 document.addEventListener("keydown",e=>{if(!$("#viewer").open)return;if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}if(e.key==="ArrowRight"){e.preventDefault();move(1)}});
 function celebrate(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#e8a18e","#a9bd98","#e6c67e","#c6b6d1"];for(let i=0;i<55;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.setProperty("--color",colors[i%4]);c.style.setProperty("--duration",(3+Math.random()*2)+"s");c.style.setProperty("--drift",(Math.random()*220-110)+"px");document.body.append(c);setTimeout(()=>c.remove(),5200)}}
 $("#unwrap").onclick=()=>{$("#envelope").classList.add("open");$("#envelope").setAttribute("aria-hidden","true");$("#unwrap").disabled=true;document.querySelector('a[href="#memories"]').focus({preventScroll:true});celebrate()};
-$("#candle").onclick=()=>{if(opened)return;opened=true;$("#candle").classList.add("out");$("#candle").setAttribute("aria-label","生日愿望已许下");$("#wishtext").textContent="生日快乐，__PERSON_NAME__！愿望都能实现，好吃的怎么吃都不胖。";$("#again").classList.remove("hidden");celebrate()};
+$("#candle").onclick=()=>{if(opened)return;opened=true;$("#candle").classList.add("out");$("#candle").setAttribute("aria-label","生日愿望已许下");$("#wishtext").textContent="生日快乐，"+__PERSON_NAME_JSON__+"！愿望都能实现，好吃的怎么吃都不胖。";$("#again").classList.remove("hidden");celebrate()};
 $("#again").onclick=()=>{opened=false;$("#candle").classList.remove("out");$("#candle").setAttribute("aria-label","许愿并吹灭生日蜡烛");$("#wishtext").textContent="祝你接下来，好事多一点。";$("#again").classList.add("hidden")};
 
 for(const s of DATA.stickers){const b=imageButton(s.src,s.title,()=>show({sticker:s}));b.className="sticker";$("#stickers").append(b)}

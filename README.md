@@ -1,14 +1,30 @@
-# birthday-album-maker
+# Birthday Album Maker · 从真人照片到生日礼物
 
-把散落在相册里的日常，做成一份可以点开的生日礼物。
+**[打开小秦的生日成品网页 ↗](https://happybirthdayxiaoqin.netlify.app/) ｜ [看真实案例和素材](examples/xiaoqin/README.md) ｜ [下载可离线打开的小样](https://github.com/linxi-1021/birthday-album-maker/releases/download/v2.0.0/xiaoqin-mini-offline.zip) ｜ [查看 Skill 指令](SKILL.md)**
 
-这是一个供 Codex 使用的 skill：提供照片文件夹和寿星称呼，即可按固定流程制作漫画、Q版、简笔画、透明表情包与生日相册网页，还可以在获得网页网址后制作同款 IP 融合艺术二维码。
+这是制作生日礼物的 **Codex skill**，不是某位寿星的成品网站源码。它把原始照片整理成漫画、Q 版和手绘线稿，再把同一角色做成可旋转手办和能挥手的动作伙伴，最后交付可双击打开的静态网页。已有照片相册、模型或动作都可以从中途接入；只追加一张照片时不必重做全套。
 
-默认使用温暖可爱的网页模板和“小米”IP 装饰；可指定其他 IP。网页与二维码保持同一 IP。
+## 从零到成品，按手里的材料开始
 
-## 效果预览
+| 现在手里有什么 | 下一步 | 实际交付 |
+| --- | --- | --- |
+| 只有原始照片 | [整理与清单](references/workflow.md) → [三画风提示词](references/prompts.md) | 原图和三版改绘按同一编号配对，示例认可后再做全批 |
+| 已认可的人物样张 | [角色定稿与手办建模](references/character-model.md) | 三视图、建模交接、可编辑工程、自包含 GLB，转看正背验收 |
+| 角色母版或动作行稿 | [二维动作制作](references/character-actions.md) | 透明分帧、时长、动图与静帧；不假装是骨骼动画 |
+| 已有模型或动作 | [把它们接入网页](references/offline-companion.md) | 在相册里转手办、播放动作；也可单出角色页，保留旧站手写留言 |
+| 已有发布包，只想补一张 / 换网址 | [增量维护](references/maintenance.md) / [网址与艺术二维码](references/publishing-qr.md) | 仅修改指定版本，保留既有素材与二维码流程 |
 
-以下是使用许嵩照片制作的示例，页面称呼为“小许”。截图来自本地示例网页，不表示已有公开演示站点。
+**可以这样说：**「使用 `$birthday-album-maker`，把这批照片做成生日礼物。先给我三种画风样张；确认后做一个能转到背面的手办和挥手动作，最后交付离线网页。」
+
+### 小秦真实案例
+
+完整成品包含 36 组照片、3 段视频、10 个二维动作。仓库收录可以跟做的[素材切片](examples/xiaoqin/README.md)：原始 JPG 与三个画风、手办三视和背面修模对照、真实纹理网格、挥手行稿与透明逐帧。下图是把**成品 v90 模型与高清动作**接入本 skill 模板的实测页面；日常克隆附带的是小体积早期网格，完整 v90 放在 [v2.0.0 发布附件](https://github.com/linxi-1021/birthday-album-maker/releases/tag/v2.0.0)。
+
+![离线网页中的可转手办与挥手伙伴](docs/images/screenshots/xiaoqin-companion.webp)
+
+## 基础相册示例：小许
+
+以下保留旧版许嵩示例，用于参考**不启用 3D 和动作**时的模板、四版对照与手机版式；它不是上方链接的小秦成品站。
 
 ### 生日礼物开场
 
@@ -61,7 +77,7 @@
 
 ### 1. 准备环境
 
-需要支持 skill 和图像生成的 Codex 环境，以及 Python 3.10+。脚本依赖：
+从零创作时，改绘与制帧需要绘图工具，建模需要 Blender 或其他能交付真实网格的工具。使用现成素材打包只需 Python 3.10+ 和下面的依赖：
 
 ```bash
 python -m pip install -r requirements.txt
@@ -89,7 +105,7 @@ IP：默认小米
 
 默认沿用现有模板，替换照片、名字和 IP。没有视频或表情包时，隐藏相应区域。
 
-## 九步制作流程
+## 基础相册的九步制作流程
 
 | 步骤 | 内容 |
 | --- | --- |
@@ -105,6 +121,8 @@ IP：默认小米
 
 每次完成制作或维护后，在项目根目录更新 `文件夹说明.txt`。输入原文件保留不动；需要改名时同步更新授权页面与清单。
 
+完整角色礼物的建模、动作制作与离线接入见[完整制作入口](SKILL.md)，不要求普通相册执行这些步骤。
+
 ## 文件结构
 
 ### 本仓库：skill 本身
@@ -116,9 +134,11 @@ birthday-album-maker/
 ├── agents/openai.yaml            # 显示名称与默认调用提示
 ├── assets/
 │   ├── birthday-template.html    # 固定生日网页模板
-│   └── default-ip/               # 默认 IP 装饰
+│   ├── default-ip/               # 默认 IP 装饰
+│   └── companion/                # 可选动作播放器与内置离线 3D 查看器
 ├── scripts/                      # 整理、构建、维护及二维码脚本
 ├── references/                   # 详细流程、提示词与发布说明
+├── examples/xiaoqin/             # 可构建的真实案例（不会自动导入）
 ├── docs/images/                  # README 示例与网页截图
 └── requirements.txt
 ```
@@ -135,6 +155,7 @@ birthday-album-maker/
 │   ├── comic/                    # 漫画 WebP
 │   ├── chibi/                    # Q版 WebP
 │   └── line/                     # 简笔画 WebP
+├── design/、model/、actions/     # 可选：角色设计、手办工程、动作工作帧
 ├── stickers/                     # 人物透明表情包
 ├── ip/                           # 所选 IP 透明装饰
 ├── prompts/                      # 实际生成提示词
@@ -191,10 +212,11 @@ python scripts/album.py describe --project "D:\生日相册制作"
 
 ```bash
 python scripts/test_workflow.py
+python scripts/test_companion.py
 ```
 
-测试覆盖发布模式、素材引用、追加与改名同步、输出路径约束、WebP 转换和二维码解码等。脚本测试通过不等于浏览器交互与手机扫码已通过，交付前仍应按实际环境检查。
+测试覆盖原有发布与二维码、旧相册增量维护、真实案例指纹、不同角色姓名、模型分片重组、透明帧时序和错误输入。另有[断网浏览器交互测试](references/offline-companion.md#构建与验收)。脚本测试通过不等于浏览器交互与手机扫码已通过，交付前仍应按实际环境检查。
 
 ## 示例素材与隐私
 
-README 仅使用许嵩示例及对应网页截图，不包含私人生日相册。`docs/images/` 用于文档展示，不会自动导入用户相册。请使用有权处理和分享的照片，并在公开部署前检查姓名、文案、视频及其他个人信息。
+小许示例展示基础模板；小秦真实案例经授权保留了真人原照、称呼、角色与作品。`docs/images/` 和 `examples/xiaoqin/` 都不会自动进入新相册。请只使用有权处理和分享的素材，其他人的新相册需要单独确认公开范围。

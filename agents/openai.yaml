@@ -1,4 +1,4 @@
 interface:
-  display_name: "birthday-album-maker · 生日相册制作"
-  short_description: "从照片文件夹制作固定模板生日网页、三种画风、同款IP装饰与扫码礼物"
-  default_prompt: "使用 $birthday-album-maker，将我提供的照片文件夹制作成生日网页礼物，沿用固定模板，默认使用小米装饰。"
+  display_name: "生日相册制作 · 从照片到手办与网页"
+  short_description: "把真实照片做成多画风生日相册，可接入可旋转的手办和透明动作伙伴"
+  default_prompt: "使用 $birthday-album-maker，把我的照片做成生日礼物：先确认三种画风，再制作手办和挥手动作，最后交付可离线打开的网页。"

@@ -1,6 +1,7 @@
 """Local birthday album pipeline. Python 3.10+, Pillow; QR also needs OpenCV."""
-import argparse, hashlib, html, json, re, shutil
+import argparse, hashlib, html, json, re, shutil, tempfile
 from pathlib import Path
+import companion
 from PIL import Image, ImageOps, ImageDraw
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -106,6 +107,35 @@ def build(args):
     manifest = read(project/'manifest.json')
     if output.exists():
         raise ValueError('Output exists; use a new folder to preserve previous release')
+    # Stage first: a bad model or frame must not leave a half-published site.
+    with tempfile.TemporaryDirectory(dir=project) as tmp:
+        stage = Path(tmp)/'site'
+        report = make_site(args, project, stage, manifest)
+        verify_folder(stage)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        if output.exists(): raise ValueError('Output already exists')
+        stage.rename(output)
+    write(project/'reports/release.json',{'output':str(output),'files':report,
+          'total_bytes':sum(x['bytes'] for x in report),'mode':args.mode})
+    safe_name=re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', manifest['name']).strip(' .') or '寿星'
+    instructions=output.parent/(safe_name+'生日网页_上传说明.txt')
+    if instructions.exists():
+        instructions=output.parent/(output.name+'_上传说明.txt')
+    text=(f'生日网页：{manifest["name"]}\n发布包：{output}\n装饰IP：{manifest["ip_name"]}\n\n'
+          '1. 本地检查：打开发布包最外层的 index.html，检查图片、画风切换、四版对照和蜡烛。\n'
+          '2. 上传：选择支持静态网站的托管服务，例如 https://app.netlify.com/drop 。登录后将整个发布包文件夹拖入上传区域。\n'
+          '3. 保持文件名和目录结构；不能只上传 index.html，也不要上传制作目录中的提示词、备份和原始素材全集。\n'
+          '4. 平台上传限制可能变化，上传前查看当前提示；大视频按限制压缩或另行托管。\n'
+          '5. 发布后复制真实 HTTPS 网址，用手机检查图片、页面按钮和视频，确认没有缺图。\n'
+          '6. 将网址交给本 skill 制作与网页同款IP形状的二维码，并保留普通二维码备用版。\n\n'
+          '状态：当前只生成本地发布包；此说明文件不代表已公开发布或已生成二维码。\n'
+          '更新原Netlify项目：进入原项目Deploys页面，在底部手动部署区上传整个新版文件夹。原网址不变时二维码无需更换。\n'
+          '上传后，持有网址的人通常可访问包中的照片、视频与生成图。请确认愿意分享后再上传。\n')
+    instructions.write_text(text,encoding='utf-8')
+    print('Release built: '+str(output))
+    print('Upload instructions: '+str(instructions))
+
+def make_site(args, project, output, manifest):
     if not manifest['rows']:
         raise ValueError('No photos')
     if not manifest.get('sample_approved'):
@@ -128,6 +158,8 @@ def build(args):
     for rel in paths:
         if not resolve(project, rel).is_file():
             raise ValueError('Missing file: '+rel)
+    if 'companion' in manifest and any(Path(rel).parts[0].lower()=='companion' for rel in paths):
+        raise ValueError('The companion/ release directory is reserved; store sources in model/ or actions/')
     output.mkdir(parents=True)
     mapping, report = {}, []
     for rel in sorted(paths):
@@ -152,39 +184,52 @@ def build(args):
                    for r in manifest['rows']],
             'stickers':[{'src':mapping[s['src']],'title':s['title']} for s in manifest['stickers']],
             'videos':[mapping[v] for v in manifest['videos']]}
+    if 'companion' in manifest:
+        data['companion'] = companion.build(project, output, manifest['companion'])
+        for f in sorted((output/'companion').rglob('*')):
+            if f.is_file(): report.append({'file':f.relative_to(output).as_posix(), 'bytes':f.stat().st_size})
     template=(SKILL/'assets/birthday-template.html').read_text(encoding='utf-8')
+    extra = 'companion' in data
+    template = template.replace('__COMPANION_NAV__', '<a href="#companion">手办与动作</a>' if extra else '')
+    template = template.replace('__COMPANION_SECTION__', (companion.ASSETS/'section.html').read_text(encoding='utf-8') if extra else '')
+    template = template.replace('__COMPANION_HEAD__', '<link rel="stylesheet" href="companion/player.css"><script defer src="companion/player.js"></script>' if extra else '')
+    name = manifest['name'].strip()
+    seal = name[-1] if name and '\u3400' <= name[-1] <= '\u9fff' else (name[0].upper() if name and name[0].isalpha() else '礼')
+    template = template.replace('__GIFT_SEAL__', html.escape(seal)).replace('__PERSON_NAME_JSON__', script_json(manifest['name']))
     template=template.replace('__PERSON_NAME__',html.escape(manifest['name'],quote=True))
     template=template.replace('__ALBUM_DATA__',script_json(data))
     template=template.replace('__IP_FILES__',script_json([mapping[v] for v in manifest['ip_files']]))
     template=template.replace('__HERO_SRC__',html.escape(data['rows'][0]['chibi'],quote=True))
     (output/'index.html').write_text(template,encoding='utf-8')
-    write(project/'reports/release.json',{'output':str(output),'files':report,
-          'total_bytes':sum(x['bytes'] for x in report),'mode':args.mode})
-    verify_folder(output)
-    safe_name=re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', manifest['name']).strip(' .') or '寿星'
-    instructions=output.parent/(safe_name+'生日网页_上传说明.txt')
-    if instructions.exists():
-        instructions=output.parent/(output.name+'_上传说明.txt')
-    text=(f'生日网页：{manifest["name"]}\n发布包：{output}\n装饰IP：{manifest["ip_name"]}\n\n'
-          '1. 本地检查：打开发布包最外层的 index.html，检查图片、画风切换、四版对照和蜡烛。\n'
-          '2. 上传：选择支持静态网站的托管服务，例如 https://app.netlify.com/drop 。登录后将整个发布包文件夹拖入上传区域。\n'
-          '3. 保持文件名和目录结构；不能只上传 index.html，也不要上传制作目录中的提示词、备份和原始素材全集。\n'
-          '4. 平台上传限制可能变化，上传前查看当前提示；大视频按限制压缩或另行托管。\n'
-          '5. 发布后复制真实 HTTPS 网址，用手机检查图片、页面按钮和视频，确认没有缺图。\n'
-          '6. 将网址交给本 skill 制作与网页同款IP形状的二维码，并保留普通二维码备用版。\n\n'
-          '状态：当前只生成本地发布包；此说明文件不代表已公开发布或已生成二维码。\n'
-          '更新原Netlify项目：进入原项目Deploys页面，在底部手动部署区上传整个新版文件夹。原网址不变时二维码无需更换。\n'
-          '上传后，持有网址的人通常可访问包中的照片、视频与生成图。请确认愿意分享后再上传。\n')
-    instructions.write_text(text,encoding='utf-8')
-    print('Release built: '+str(output))
-    print('Upload instructions: '+str(instructions))
+    return report
+
+def build_panel(args):
+    # Side page for a bespoke album (or for a model/animation with no photos).
+    project = Path(args.project).resolve(); output = inside_project(project,args.output)
+    settings = read(companion.relative(project,args.config))
+    if output.exists(): raise ValueError('Panel output exists; choose a new directory')
+    with tempfile.TemporaryDirectory(dir=project) as tmp:
+        stage = Path(tmp)/'site'; stage.mkdir()
+        data = {'companion':companion.build(project,stage,settings['companion'])}
+        page = (companion.ASSETS/'panel-page.html').read_text(encoding='utf-8')
+        section = (companion.ASSETS/'section.html').read_text(encoding='utf-8')
+        (stage/'index.html').write_text(page.replace('__COMPANION_SECTION__',section).replace('__ALBUM_DATA__',script_json(data)),encoding='utf-8')
+        verify_folder(stage)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        if output.exists(): raise ValueError('Panel output exists')
+        stage.rename(output)
+    print('Companion side page built (existing pages untouched): '+str(output))
 
 def verify_folder(folder):
     text=(folder/'index.html').read_text(encoding='utf-8')
-    if re.search(r'__(PERSON_NAME|ALBUM_DATA|IP_FILES|HERO_SRC)__',text):
+    if re.search(r'__(PERSON_NAME|PERSON_NAME_JSON|GIFT_SEAL|ALBUM_DATA|IP_FILES|HERO_SRC|COMPANION_HEAD|COMPANION_SECTION|COMPANION_NAV)__',text):
         raise ValueError('Unresolved template token')
     start=text.index('const DATA=')+len('const DATA=')
     data,_=json.JSONDecoder().raw_decode(text[start:])
+    if re.search(r'<html\b[^>]*\sdata-album-page="companion"',text[:1024],re.I):
+        companion.verify(folder,data['companion'])
+        print('Local companion assets verified')
+        return
     paths=[r[k] for r in data['rows'] for k in ['original','comic','chibi','line']]
     paths += [s['src'] for s in data['stickers']]+data['videos']
     paths += json.loads(re.search(r'const remyFiles=(\[[\s\S]*?\]);',text)[1])
@@ -192,6 +237,8 @@ def verify_folder(folder):
     for rel in paths:
         if not resolve(folder,html.unescape(rel)).is_file():
             raise ValueError('Broken reference: '+rel)
+    if 'companion' in data:
+        companion.verify(folder, data['companion'])
     print('Local asset references verified: '+str(len(paths)))
 
 def qr(args):
@@ -287,6 +334,9 @@ def describe_project(project):
         'prompts':'实际使用的生成提示词及相关记录。',
         'previews':'照片总览、画风示例和预览图，用于检查和确认。',
         'reports':'校验报告、清单变更记录和原始输出备份；不公开上传。',
+        'model':'手办的建模输入、可编辑工程及自包含展示网格。',
+        'actions':'二维角色母版、动作条、透明序列及编码成品。',
+        'design':'三视外观、方向约定和修模对照，只作为工作参考。',
         'history':'修正前版本、失败稿和历史备份；不公开上传。',
         'publish':'网站发布包及上传说明。只上传选定版本内含index.html的文件夹，不上传整个项目。',
         'qr':'普通备用码、IP融合二维码、底稿、提示词和验证记录。分享前查看对应verification报告；存在文件不代表已通过扫码验证。',
@@ -320,6 +370,8 @@ def main():
     p=sub.add_parser('webp');p.add_argument('--project',required=True);p.set_defaults(func=webp)
     p=sub.add_parser('build');p.add_argument('--project',required=True);p.add_argument('--output',required=True)
     p.add_argument('--mode',choices=['webp-only','lightweight'],default='webp-only');p.set_defaults(func=build)
+    p=sub.add_parser('companion');p.add_argument('--project',required=True);p.add_argument('--config',default='manifest.json')
+    p.add_argument('--output',required=True);p.set_defaults(func=build_panel)
     p=sub.add_parser('verify');p.add_argument('--folder',required=True);p.set_defaults(func=lambda a:verify_folder(Path(a.folder)))
     p=sub.add_parser('qr');p.add_argument('--project',required=True);p.add_argument('--url',required=True);p.add_argument('--output',required=True)
     p.add_argument('--frame');p.add_argument('--box',nargs=3,type=int);p.set_defaults(func=qr)

@@ -1,0 +1,46 @@
+{
+  "name": "小秦",
+  "ip_name": "小米",
+  "rows": [
+    {
+      "id": "04",
+      "name": "04_动作参考_眼镜白衣比耶",
+      "subject": "白衣戴眼镜、比耶的主体",
+      "subject_confirmed": true,
+      "original": "originals/04.jpg",
+      "comic": "generated/comic/04.webp",
+      "chibi": "generated/chibi/04.webp",
+      "line": "generated/line/04.webp",
+      "status": "complete"
+    }
+  ],
+  "sample_approved": true,
+  "stickers": [],
+  "ip_files": [
+    "ip/birthday.webp"
+  ],
+  "videos": [],
+  "excluded": [],
+  "publish_url": null,
+  "companion": {
+    "model": "model/early-textured.glb",
+    "actions": [
+      {
+        "id": "waving",
+        "title": "和你打招呼",
+        "frames": [
+          "actions/waving/00.png",
+          "actions/waving/01.png",
+          "actions/waving/02.png",
+          "actions/waving/03.png"
+        ],
+        "durations_ms": [
+          140,
+          140,
+          140,
+          280
+        ]
+      }
+    ]
+  }
+}

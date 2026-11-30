@@ -1,0 +1,286 @@
+{
+  "case": "小秦生日相册",
+  "photo_id": "04",
+  "published_row": {
+    "name": "04_动作参考_眼镜白衣比耶",
+    "original": "04_动作参考_眼镜白衣比耶.webp",
+    "reference": false,
+    "comic": "二维IP制作_20261012/04_逐图漫画/04_动作参考_眼镜白衣比耶_漫画.webp",
+    "chibi": "二维IP制作_20261012/08_简洁Q版全套/04_动作参考_眼镜白衣比耶.webp",
+    "line": "二维IP制作_20261012/11_手绘线稿全套/04_动作参考_眼镜白衣比耶.webp",
+    "message": "好清纯小姐姐！"
+  },
+  "public_model": {
+    "version": "v90",
+    "parts": 208,
+    "bytes": 117426584,
+    "sha256": "64f7c1082d8c38391afe515008770939d2d532a1b36c9f7b86e0506a8bd073e5"
+  },
+  "assets": [
+    {
+      "file": "originals/04.jpg",
+      "source_root": "相册原件",
+      "source_path": "originals/04_动作参考_眼镜白衣比耶.jpg",
+      "role": "照片工作输入；非发布版 WebP",
+      "bytes": 218209,
+      "sha256": "979b3aa4c60339312e5ecd31a1df1dd971769d6db1e648321b9e955089d50429",
+      "size_px": [
+        2267,
+        1279
+      ],
+      "frames": 1
+    },
+    {
+      "file": "generated/comic/04.webp",
+      "source_root": "当前发布包",
+      "source_path": "二维IP制作_20261012/04_逐图漫画/04_动作参考_眼镜白衣比耶_漫画.webp",
+      "role": "与 04 配对的已确认改绘",
+      "bytes": 1482608,
+      "sha256": "9474ceb1629cf860a90af279a43b69d361226e7ed888b07386a28844e8fb4621",
+      "size_px": [
+        1670,
+        942
+      ],
+      "frames": 1
+    },
+    {
+      "file": "generated/chibi/04.webp",
+      "source_root": "当前发布包",
+      "source_path": "二维IP制作_20261012/08_简洁Q版全套/04_动作参考_眼镜白衣比耶.webp",
+      "role": "与 04 配对的已确认改绘",
+      "bytes": 979336,
+      "sha256": "97b8f703748781f4fb0e944346cfe406f6109facdf62522a7f76d1747f0e3992",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "generated/line/04.webp",
+      "source_root": "当前发布包",
+      "source_path": "二维IP制作_20261012/11_手绘线稿全套/04_动作参考_眼镜白衣比耶.webp",
+      "role": "与 04 配对的已确认改绘",
+      "bytes": 1064448,
+      "sha256": "cdaeef5c7a19fe88700be42748116a3d51776cc5cd3ae02a5285ee5c61fe513b",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frames": 1
+    },
+    {
+      "file": "ip/birthday.webp",
+      "source_root": "当前发布包",
+      "source_path": "birthday-assets/小米_生日帽.webp",
+      "role": "页面装饰；不是人物设定",
+      "bytes": 52456,
+      "sha256": "c06bf2ad3e6df5a35eb842511eb3c513001baa783a32fc7ea17be3bdc17c3306",
+      "size_px": [
+        600,
+        600
+      ],
+      "frames": 1
+    },
+    {
+      "file": "design/turnaround-v1.png",
+      "source_root": "独立模型库@0c1c43e",
+      "source_path": "design/小秦_手办三视外观参考_v1.png",
+      "role": "概念三视；不是模型",
+      "bytes": 2144341,
+      "sha256": "6535226f55e5d6c324f7ec722c2406843a34493e08d7fab7874c14e699aa50e4",
+      "size_px": [
+        1536,
+        1024
+      ],
+      "frames": 1
+    },
+    {
+      "file": "design/approved-v5.png",
+      "source_root": "独立模型库@0c1c43e",
+      "source_path": "design/小秦_小熊帽手办_斜挎包方向修正_v5.png",
+      "role": "已确认外观及包身方向",
+      "bytes": 2046821,
+      "sha256": "b9e12b35f8d692379ad9868a05b06deb0c79dc4e07b26ae17faae06e1ad6e7f7",
+      "size_px": [
+        1118,
+        1407
+      ],
+      "frames": 1
+    },
+    {
+      "file": "design/handoff-v1.md",
+      "source_root": "独立模型库@0c1c43e",
+      "source_path": "design/小秦_手办建模交接说明_v1.md",
+      "role": "原始建模交接约束",
+      "bytes": 2846,
+      "sha256": "15d1ee429d8acbbf7cff02cd7e0a5cdc93a327143a42b41ee4ff5f24b62a8e0d"
+    },
+    {
+      "file": "design/back-compare-v38.jpg",
+      "source_root": "独立模型库@0c1c43e",
+      "source_path": "model/v38/对照图/后视-对照.jpg",
+      "role": "v38 后背发束修改前后对照",
+      "bytes": 371039,
+      "sha256": "0d41a6e8d2ba3eb8a82f4a569e63f9bf644ae218c4a04c899ce3fd8c057a678e",
+      "size_px": [
+        2000,
+        960
+      ],
+      "frames": 1
+    },
+    {
+      "file": "design/hair-check-v38.json",
+      "source_root": "独立模型库@0c1c43e",
+      "source_path": "model/v38/实际发束收细校验.json",
+      "role": "v38 实际测量；不作打印证书",
+      "bytes": 2655,
+      "sha256": "c334ae780eb41e4b12147a2623d6de5683b223955df255b968f94820ec3b96c2"
+    },
+    {
+      "file": "model/early-textured.glb",
+      "source_root": "制作工作区",
+      "source_path": "models/rebuild/generated/764134dd18db9804f19b34098c4d4acd3fcfef9531584e5f575d97f112913266/textured_mesh.glb",
+      "role": "早期真实纹理网格，随仓库运行；不是 v38 或成品 v90",
+      "bytes": 6165208,
+      "sha256": "764134dd18db9804f19b34098c4d4acd3fcfef9531584e5f575d97f112913266"
+    },
+    {
+      "file": "actions/character.png",
+      "source_root": "二维角色工作区",
+      "source_path": "decoded/base.png",
+      "role": "已认可的二维伙伴母版",
+      "bytes": 1114327,
+      "sha256": "6a4c7a02433779c1c9d702a170f09deab89c1fdad0b5dd19015462bc33f12e2a",
+      "size_px": [
+        1117,
+        1408
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving-strip.png",
+      "source_root": "二维角色工作区",
+      "source_path": "decoded/waving.png",
+      "role": "挥手原始色键行稿",
+      "bytes": 1885947,
+      "sha256": "d38648c0a9a058fb347a196444db1c901d0d5aed24e28d5464703070f1d61b87",
+      "size_px": [
+        2170,
+        725
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving-prompt.md",
+      "source_root": "二维角色工作区",
+      "source_path": "prompts/rows/waving.md",
+      "role": "真实行稿提示词",
+      "bytes": 2030,
+      "sha256": "145ec64ab19f3c1594d1bec00a596982355ac6e4f123338351e1a8cc1692da13"
+    },
+    {
+      "file": "actions/waving/00.png",
+      "source_root": "二维角色工作区",
+      "source_path": "final/frames/waving/00.png",
+      "role": "已校正的透明源帧；按文件名顺序编码",
+      "bytes": 38856,
+      "sha256": "cc892f1dcabbf1c08aa9eeb09961163a23a44dfb7d391798734ebe9e9198796a",
+      "size_px": [
+        192,
+        208
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving/01.png",
+      "source_root": "二维角色工作区",
+      "source_path": "final/frames/waving/01.png",
+      "role": "已校正的透明源帧；按文件名顺序编码",
+      "bytes": 39032,
+      "sha256": "5a1d8ab6fd2ec0ee60b638a8af2c9ef73db185e469571827eeb9ac3b0c10ad4b",
+      "size_px": [
+        192,
+        208
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving/02.png",
+      "source_root": "二维角色工作区",
+      "source_path": "final/frames/waving/02.png",
+      "role": "已校正的透明源帧；按文件名顺序编码",
+      "bytes": 39274,
+      "sha256": "ace28394cdc3706c85054ace5340f9504e94b2b2785f2e7b78ada1009c247a45",
+      "size_px": [
+        192,
+        208
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving/03.png",
+      "source_root": "二维角色工作区",
+      "source_path": "final/frames/waving/03.png",
+      "role": "已校正的透明源帧；按文件名顺序编码",
+      "bytes": 38886,
+      "sha256": "b6377cb5d71a4c77f2a3ba46d01cea8929716333912cfc2efeb885e94dc85c01",
+      "size_px": [
+        192,
+        208
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving-hd.webp",
+      "source_root": "当前发布包",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/waving-hd.webp",
+      "role": "成品高清动图",
+      "bytes": 1163104,
+      "sha256": "cd6662c3835144a05f1c9bcb4b97536d694afa7d82acb98a52f977e7a3186560",
+      "size_px": [
+        479,
+        719
+      ],
+      "frames": 4,
+      "durations_ms": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    {
+      "file": "actions/waving-hd-still.webp",
+      "source_root": "当前发布包",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/waving-hd-still.webp",
+      "role": "成品首帧静图",
+      "bytes": 240510,
+      "sha256": "287dd831cfa1db67677f11b5121154d53bc57eef0c149adff9438634ef120c6f",
+      "size_px": [
+        479,
+        719
+      ],
+      "frames": 1
+    },
+    {
+      "file": "actions/waving-hd.gif",
+      "source_root": "相册原件",
+      "source_path": "素材最终版/05_动作/和你打招呼.gif",
+      "role": "成品 GIF 下载版",
+      "bytes": 611820,
+      "sha256": "2db6a94cd828d43bd4d8248227e39f43438a1ef7cb10f36b91386c8f96c666ee",
+      "size_px": [
+        479,
+        719
+      ],
+      "frames": 4,
+      "durations_ms": [
+        140,
+        140,
+        140,
+        280
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "actions": [
+    {
+      "id": "idle",
+      "title": "发会儿呆",
+      "animation": "actions/library/idle.webp"
+    },
+    {
+      "id": "waving",
+      "title": "和你打招呼",
+      "animation": "actions/library/waving.webp"
+    },
+    {
+      "id": "jumping",
+      "title": "开心蹦一下",
+      "animation": "actions/library/jumping.webp"
+    },
+    {
+      "id": "running-right",
+      "title": "出发找好吃的",
+      "animation": "actions/library/running-right.webp"
+    },
+    {
+      "id": "running-left",
+      "title": "等等我呀",
+      "animation": "actions/library/running-left.webp"
+    },
+    {
+      "id": "waiting",
+      "title": "等你说句话",
+      "animation": "actions/library/waiting.webp"
+    },
+    {
+      "id": "running",
+      "title": "认真想一想",
+      "animation": "actions/library/running.webp"
+    },
+    {
+      "id": "review",
+      "title": "让我瞧瞧",
+      "animation": "actions/library/review.webp"
+    },
+    {
+      "id": "failed",
+      "title": "有一点点委屈",
+      "animation": "actions/library/failed.webp"
+    },
+    {
+      "id": "look-loop",
+      "title": "东张西望",
+      "animation": "actions/library/look-loop.webp"
+    }
+  ],
+  "source": "当前发布包 · 小秦的表情小剧场",
+  "assets": [
+    {
+      "file": "actions/library/idle.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/idle-hd.webp",
+      "size_px": [
+        396,
+        599
+      ],
+      "durations_ms": [
+        280,
+        110,
+        110,
+        140,
+        140,
+        320
+      ],
+      "sha256": "2f1d9c993df8cc59fde114b09ed7c4c69e6e7e5bb4abbe455629780318b1d143",
+      "bytes": 1268038
+    },
+    {
+      "file": "actions/library/waving.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/waving-hd.webp",
+      "size_px": [
+        479,
+        719
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        280
+      ],
+      "sha256": "cd6662c3835144a05f1c9bcb4b97536d694afa7d82acb98a52f977e7a3186560",
+      "bytes": 1163104
+    },
+    {
+      "file": "actions/library/jumping.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/jumping-hd.webp",
+      "size_px": [
+        403,
+        670
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        280
+      ],
+      "sha256": "023c0ab65e6ba932f5d08cb93a47fb10b7c16fd3890eb80c20fe187f66610299",
+      "bytes": 987920
+    },
+    {
+      "file": "actions/library/running-right.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/running-right-hd.webp",
+      "size_px": [
+        319,
+        426
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ],
+      "sha256": "16bf3c062f107f879f1e478b6df7e06da3cc77ad9dc1af2f62f937468d936a74",
+      "bytes": 862780
+    },
+    {
+      "file": "actions/library/running-left.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/running-left-hd.webp",
+      "size_px": [
+        317,
+        422
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ],
+      "sha256": "74d8d2b13b8bdb527c55df1a463dfbf2245c765b6421db500a737a33bbb1b5e1",
+      "bytes": 834762
+    },
+    {
+      "file": "actions/library/waiting.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/waiting-hd.webp",
+      "size_px": [
+        391,
+        579
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ],
+      "sha256": "20d4a0f8c256a8bb76be6762e808608b19dedf9ed816ca6c12b3db8d303b2cd7",
+      "bytes": 1154862
+    },
+    {
+      "file": "actions/library/running.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/running-hd.webp",
+      "size_px": [
+        415,
+        621
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ],
+      "sha256": "b46c0fe489da33e5de3521a1904f06d1b59521edf5ef0535af3a6e1bf5e5faa5",
+      "bytes": 1273508
+    },
+    {
+      "file": "actions/library/review.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/review-hd.webp",
+      "size_px": [
+        402,
+        579
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        280
+      ],
+      "sha256": "2748469c22e12d93a660f250b77603b0dc7e76e6300123c93a6950b4eca0a6e2",
+      "bytes": 1225564
+    },
+    {
+      "file": "actions/library/failed.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/failed-hd.webp",
+      "size_px": [
+        297,
+        444
+      ],
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        240
+      ],
+      "sha256": "fd3caf355ad0d737a45f13a0ce7bd2f551d676ed8420f048eb015ad12f2058ee",
+      "bytes": 974030
+    },
+    {
+      "file": "actions/library/look-loop.webp",
+      "source_path": "二维IP制作_20261012/小秦的表情小剧场/look-loop-hd.webp",
+      "size_px": [
+        298,
+        438
+      ],
+      "durations_ms": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "sha256": "2e3ce029a324c4db0b55b238be5879d0fa507351ba566e4de264e1e2ba36a8a7",
+      "bytes": 1773188
+    }
+  ]
+}

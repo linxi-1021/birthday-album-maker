@@ -49,7 +49,7 @@ python scripts/album.py verify --folder "D:\照片\生日礼物制作\publish\�
 
 build自动在发布包同级生成“姓名生日网页_上传说明.txt”（如“小秦生日网页_上传说明.txt”），写入实际发布包路径和IP。已有同名说明时使用发布包名称区分版本。说明只指导上传，不代表已部署。
 
-生成完每批素材后执行webp命令，统一转换generated、stickers、ip、previews和qr里的非WebP图片，并更新manifest。模型原始输出保存到reports/image-source-backups；originals中的输入照片不改。若同名WebP已存在，脚本拒绝覆盖，需要使用版本化文件名。
+生成完每批素材后执行webp命令，统一转换generated、stickers、ip、previews和qr里的非WebP图片，并更新manifest。图像生成工具的原始输出保存到reports/image-source-backups；originals中的输入照片不改。若同名WebP已存在，脚本拒绝覆盖，需要使用版本化文件名。
 
 ## 与已完成流程对齐
 
@@ -57,4 +57,8 @@ build自动在发布包同级生成“姓名生日网页_上传说明.txt”（�
 
 ## 所有产物统一归档
 
-所有输出在唯一项目根目录R下；build输出必须在R/publish或其他R内子目录，二维码命令必须提供--project R，maintain命令必须提供--project-root R。上传说明是发布包旁的文件，也必须在R内。脚本拒绝外部路径。原图输入可来自外部，工作副本、模型原始输出、提示词、修正版本、校验记录都复制进R。
+所有输出在唯一项目根目录R下；build输出必须在R/publish或其他R内子目录，二维码命令必须提供--project R，maintain命令必须提供--project-root R。上传说明是发布包旁的文件，也必须在R内。脚本拒绝外部路径。原图输入可来自外部，工作副本、图像生成工具的原始输出、提示词、修正版本、校验记录都复制进R。
+
+## 完整角色礼物
+
+要做手办与动作，先在工作目录保存独立的母版与建模交接；`init` 只扫描照片、视频，不读取 GLB。准备好其中一项后，将可选 `companion` 加入清单，见[离线网页接入](offline-companion.md)。不设置该项仍按原基础模板构建。
